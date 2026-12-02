@@ -50,38 +50,19 @@ Al cargar la base de datos o correr el seed (`node scripts/seed.js`), ya vienen 
 
 ### 1. Base de datos y Backend (Node.js + SQL Server)
 1. Abrir **SQL Server Management Studio (SSMS)** y ejecutar el script `.sql` del repositorio para crear la base de datos `SHP_DB`.
-2. Entrar a la carpeta `backend` desde la terminal e instalar paquetes:
-   ```bash
-   cd backend
-   npm install
-Crear o editar el archivo .env dentro de backend/ con los datos de conexión de tu SQL Server:
+2. Entrar a la carpeta `backend` desde la terminal e instalar los paquetes ejecutando `cd backend` y luego `npm install`.
+3. Crear o editar el archivo `.env` dentro de `backend/` con los siguientes datos de conexión:
+   * `PORT=3000`
+   * `DB_SERVER=localhost`
+   * `DB_NAME=SHP_DB`
+   * `DB_USER=sa`
+   * `DB_PASSWORD=tu_clave_sql`
+   * `JWT_SECRET=clave_secreta_shp`
+4. Cargar los datos iniciales ejecutando `node scripts/seed.js` y encender el servidor con `npm run dev` (quedará escuchando en `http://localhost:3000/api/v1`).
 
-Fragmento de código
-PORT=3000
-DB_SERVER=localhost
-DB_NAME=SHP_DB
-DB_USER=sa
-DB_PASSWORD=tu_clave_sql
-JWT_SECRET=clave_secreta_shp
-Cargar las tablas/usuarios iniciales y encender el servidor API:
-
-Bash
-node scripts/seed.js
-npm run dev
-(El backend quedará escuchando en http://localhost:3000/api/v1).
-
-2. App Móvil (Expo Go en Android)
-Abrir una segunda terminal en la carpeta de la aplicación móvil (mobile-app o SHP_APPF) e instalar dependencias:
-
-Bash
-cd mobile-app
-npm install
-Iniciar el servidor de Expo con túnel:
-
-Bash
-npx expo start --tunnel ngrok -c
-Abrir Expo Go en el celular Android y escanear el código QR que aparece en la terminal.
-
-En la pantalla de inicio de sesión tocar el botón Servidor, ingresar la dirección de la API (<URL_API>/api/v1) y guardar.
-
-Iniciar sesión con cualquiera de los correos de prueba (clave 1234) o tocar la opción de calificación pública sin cuenta.
+### 2. App Móvil (Expo Go en Android)
+1. Abrir una segunda terminal en la carpeta de la aplicación móvil (`mobile-app` o `SHP_APPF`) e instalar las dependencias con `cd mobile-app` y `npm install`.
+2. Iniciar el servidor de Expo con túnel ejecutando `npx expo start --tunnel ngrok -c`.
+3. Abrir **Expo Go** en el celular Android y escanear el código QR que aparece en la terminal.
+4. En la pantalla de inicio de sesión tocar el botón **Servidor**, ingresar la dirección de la API (`<URL_API>/api/v1`) y guardar.
+5. Iniciar sesión con cualquiera de los correos de prueba (clave `1234`) o tocar la opción de calificación pública sin cuenta.
